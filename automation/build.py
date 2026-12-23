@@ -629,6 +629,92 @@ tree.write(
     xml_declaration=True
 )
 
+# PRIVACY-FIRST GOOGLE ANALYTICS (all generated HTML pages)
+
+GA_ID = 'G-NN018HH22M'
+GA_SCRIPT = """(function () {
+  const key = 'vrshan_analytics_consent_v1';
+  let started = false;
+  function preference() { try { return localStorage.getItem(key); } catch (_) { return null; } }
+  function start() {
+    if (started) return;
+    started = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-NN018HH22M', {allow_google_signals:false, allow_ad_personalization_signals:false});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-NN018HH22M';
+    document.head.appendChild(tag);
+  }
+  if (preference() === 'yes') start();
+  function ui() {
+    const box = document.createElement('aside');
+    box.setAttribute('aria-label', 'Analytics privacy preferences');
+    box.style.cssText = 'position:fixed;bottom:18px;left:18px;max-width:min(340px,calc(100vw - 36px));z-index:2147483647;background:#101827;color:#fff;padding:16px;border:1px solid #527aff;border-radius:10px;font:14px/1.5 system-ui;box-sizing:border-box;box-shadow:0 4px 24px #0008';
+    const settings = document.createElement('button');
+    settings.textContent = 'Privacy settings';
+    settings.style.cssText = 'position:fixed;bottom:4px;left:8px;z-index:2147483646;background:#101827;color:#fff;border:1px solid #527aff;border-radius:4px;padding:4px 8px;font:12px system-ui;cursor:pointer';
+    const message = document.createElement('p');
+    message.textContent = 'Allow optional Google Analytics cookies to help understand website visits and music link clicks? Google processes usage data. You can decline or change your choice anytime.';
+    message.style.margin = '0 0 12px';
+    box.appendChild(message);
+    function choose(value) {
+      try { localStorage.setItem(key, value); } catch (_) {}
+      if (value === 'yes') start();
+      else if (started) {
+        window['ga-disable-G-NN018HH22M'] = true;
+        gtag('consent','update',{analytics_storage:'denied'});
+        document.cookie.split(';').forEach(function(c) {
+          const name = c.split('=')[0].trim();
+          if (/^_ga(?:_|$)/.test(name)) {
+            ['', ';domain=' + location.hostname, ';domain=.' + location.hostname].forEach(function(domain) {
+              document.cookie = name + '=;Max-Age=0;path=/' + domain;
+            });
+          }
+        });
+        location.reload();
+      }
+      box.hidden = true;
+    }
+    [['Accept analytics','yes'],['Decline','no']].forEach(function(pair) {
+      const button = document.createElement('button');
+      button.textContent = pair[0];
+      button.style.cssText = 'background:#172746;color:white;border:1px solid #7895ff;border-radius:5px;padding:8px 10px;margin-right:8px;font:inherit;cursor:pointer';
+      button.onclick = function() { choose(pair[1]); };
+      box.appendChild(button);
+    });
+    settings.onclick = function() { box.hidden = !box.hidden; };
+    box.hidden = preference() !== null;
+    document.body.appendChild(settings);
+    document.body.appendChild(box);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui);
+  else ui();
+})();"""
+
+
+def install_analytics(output):
+    count = 0
+    for path in output.rglob('*.html'):
+        source = path.read_text(encoding='utf-8')
+        if 'id="vrshan-analytics"' in source:
+            continue
+        if re.search(r'googletagmanager\.com/(?:gtag/js|gtm\.js)|G-NN018HH22M', source, re.I):
+            raise RuntimeError(f'Existing analytics tag found; check for duplicates: {path}')
+        tag = '<script id="vrshan-analytics">' + GA_SCRIPT + '</script>'
+        source, inserted = re.subn(r'<head(?:\s[^>]*)?>', lambda m: m.group(0) + '\n' + tag, source, count=1, flags=re.I)
+        if not inserted:
+            raise RuntimeError(f'No HTML head found: {path}')
+        path.write_text(source, encoding='utf-8')
+        count += 1
+    print(f'Google Analytics consent controls installed on {count} HTML pages.')
+
+
+install_analytics(OUT)
+
 print('----------------------------------------')
 print('VRSHAN WEBSITE BUILD SUCCESSFUL')
 print(f'Total releases: {len(rows)}')
