@@ -1,0 +1,115 @@
+[
+  {
+    "id": "raasa",
+    "title": "Raasa",
+    "release_date": "2026-11-12",
+    "cover": "/images/raasa-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20Raasa",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20Raasa",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20Raasa",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20Raasa"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "no-dice",
+    "title": "No Dice",
+    "release_date": "2026-09-21",
+    "cover": "/images/no-dice-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20No%20Dice",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20No%20Dice",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20No%20Dice",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20No%20Dice"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "im-fucked-up",
+    "title": "I'm Fucked Up",
+    "release_date": "2026-04-12",
+    "cover": "/images/im-fucked-up-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20I%27m%20Fucked%20Up",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20I%27m%20Fucked%20Up",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20I%27m%20Fucked%20Up",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20I%27m%20Fucked%20Up"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "jeene-de",
+    "title": "Jeene De",
+    "release_date": "2026-01-08",
+    "cover": "/images/jeene-de-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20Jeene%20De",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20Jeene%20De",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20Jeene%20De",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20Jeene%20De"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "kyu",
+    "title": "Kyu?",
+    "release_date": "2025-09-21",
+    "cover": "/images/kyu-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20Kyu%3F",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20Kyu%3F",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20Kyu%3F",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20Kyu%3F"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "teri-kasam",
+    "title": "Teri Kasam",
+    "release_date": "2025-01-15",
+    "cover": "/images/teri-kasam-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20Teri%20Kasam",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20Teri%20Kasam",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20Teri%20Kasam",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20Teri%20Kasam"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "raaz",
+    "title": "Raaz",
+    "release_date": "2024-06-22",
+    "cover": "/images/raaz-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20Raaz",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20Raaz",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20Raaz",
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20Raaz"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "not-now",
+    "title": "Not Now",
+    "release_date": "2023-01-14",
+    "cover": "/images/not-now-cover.webp",
+    "links": {
+      "Spotify search": "https://open.spotify.com/search/vrshan%20Not%20Now",
+      "Apple Music search": "https://music.apple.com/us/search?term=vrshan%20Not%20Now",
+      "Amazon Music search": "https://music.amazon.in/search/vrshan%20Not%20Now"
+    },
+    "kind": "song"
+  },
+  {
+    "id": "sindoor",
+    "title": "Sindoor (ft. Nirupam)",
+    "release_date": "",
+    "cover": "/images/sindoor-cover.webp",
+    "links": {
+      "YouTube search": "https://www.youtube.com/results?search_query=vrshan%20Sindoor%20%28ft.%20Nirupam%29"
+    },
+    "kind": "song"
+  }
+]
